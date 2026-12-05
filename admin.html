@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青禾麵包坊｜取貨管理</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="admin-page">
+  <header class="site-header"><a class="brand" href="index.html">青禾麵包坊</a><h1>每日取貨管理</h1><button id="sign-out" type="button" hidden>登出</button></header>
+  <main class="section admin-main">
+    <p id="admin-message" class="admin-message" role="status"></p>
+    <section id="login-section" class="admin-login">
+      <h2>店家登入</h2>
+      <form id="login-form" class="checkout-form">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>密碼<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit">登入</button>
+      </form>
+    </section>
+    <section id="management-section" hidden>
+      <h2>每日額度（沒有個別設定時預設 25 件）</h2>
+      <div class="table-scroll"><table><thead><tr><th>日期</th><th>每日最大件數</th><th>已預訂</th><th>剩餘</th><th>額滿</th><th>預約狀態</th><th>管理</th></tr></thead><tbody id="capacity-rows"></tbody></table></div>
+      <section class="admin-orders"><h2 id="orders-heading">當日訂單明細</h2><div id="order-list">選擇日期查看訂單。</div></section>
+    </section>
+  </main>
+  <footer>青禾麵包坊・店家管理</footer>
+</body>
+</html>

@@ -1,54 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>青禾麵包坊</title>
+  <meta name="theme-color" content="#f3dfc1">
+  <title>青禾麵包坊｜每日手作烘焙</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/cart.js"></script>
 </head>
 <body>
-  <header>
-   <h1>青禾麵包坊</h1>
-    <nav>
-      <a href="#products">商品</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="青禾麵包坊首頁">青禾麵包坊</a>
+    <nav aria-label="主要導覽">
+      <a href="#products">招牌商品</a>
       <a href="#about">關於我們</a>
+      <a href="#contact">營業資訊</a>
     </nav>
+    <button class="cart-toggle" id="cart-toggle" type="button" aria-controls="cart-panel" aria-expanded="false">
+      購物車 <span id="cart-count" aria-live="polite">0</span>
+    </button>
   </header>
 
-  <section id="hero"><h2>每天現烤，天然酵母</h2></section>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">每天新鮮出爐・天然發酵</p>
+      <h1 id="hero-title">把剛出爐的溫暖，<br>帶回家。</h1>
+      <p>嚴選在地食材，慢慢揉、耐心等，讓每一口都吃得到麥香。</p>
+      <a class="button button-dark" href="#products">看看今日麵包</a>
+    </section>
 
-  <section id="products">
-    <h3>招牌商品</h3>
-    <div class="grid">
-      <article class="card">
-       <img src="images/salt-bread.jpg" alt="鹽可頌">
-        <h3>鹽可頌</h3>
-        <p>NT$55</p>
-      </article>
-      <article class="card">
-        <img src="images/toast.jpg" alt="天然酵母吐司">
-        <h3>天然酵母吐司</h3>
-        <p>NT$120</p>
-      </article>
-      <article class="card">
-        <img src="images/cinnamon-rolls.jpg" alt="肉桂捲">
-        <h3>肉桂捲</h3>
-        <p>NT$65</p>
-      </article>
-    </div>
-  </section>
+    <section id="products" class="section" aria-labelledby="products-title">
+      <div class="section-heading">
+        <p class="eyebrow">BAKED WITH CARE</p>
+        <h2 id="products-title">人氣手作</h2>
+        <p>每日限量烘焙，售完為止。</p>
+      </div>
+      <div class="product-grid" id="product-list"></div>
+    </section>
 
-  <section id="about">
-    <h2>關於我們</h2>
-    <p>青禾麵包坊堅持使用天然酵母與在地食材，每天清晨現烤，讓每一口都有麥香。</p>
-  </section>
+    <section id="about" class="about section">
+      <div>
+        <p class="eyebrow">OUR STORY</p>
+        <h2>慢一點，才吃得到真滋味。</h2>
+      </div>
+      <p>青禾相信，好麵包需要時間。每天清晨，我們以天然酵母、簡單食材和細心手作，烤出安心又溫暖的日常滋味。</p>
+    </section>
 
-  <section id="contact">
-    <h2>營業資訊</h2>
-    <p>地址：台北市○○區○○路 123 號</p>
-    <p>營業時間：週二至週日 08:00–18:00（週一公休）</p>
-    <p>電話：02-1234-5678</p>
-  </section>
-  <footer>© 2026 青禾麵包坊</footer>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <p class="eyebrow">COME SAY HI</p>
+      <h2 id="contact-title">來店資訊</h2>
+      <p>台北市大安區和平東路 123 號</p>
+      <p>週二至週日 08:00–18:00（週一公休）</p>
+      <p><a href="tel:0212345678">02-1234-5678</a></p>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cart-panel" aria-label="購物車" hidden>
+    <div class="cart-heading"><h2>購物車</h2><button id="cart-close" class="icon-button" type="button" aria-label="關閉購物車">×</button></div>
+    <div id="cart-items" class="cart-items"></div>
+    <p class="cart-total">小計 <strong id="cart-total">NT$0</strong></p>
+    <button class="button button-dark checkout-button" id="checkout-button" type="button" disabled>前往結帳</button>
+  </aside>
+
+  <dialog id="checkout-dialog" class="checkout-dialog">
+    <form id="checkout-form" class="checkout-form">
+      <div class="cart-heading"><h2>訂購資料</h2><button class="icon-button" id="checkout-close" type="button" aria-label="關閉">×</button></div>
+      <label>姓名<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>電話<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+      <label>取貨日期<select name="pickupDate" id="pickup-date" required></select></label>
+      <p class="form-note" id="pickup-capacity" aria-live="polite">請選擇取貨日期以查看剩餘數量。</p>
+      <label>取貨方式
+        <select name="fulfillment"><option value="pickup">門市自取</option><option value="delivery">宅配（運費另計）</option></select>
+      </label>
+      <label>備註（選填）<textarea name="note" rows="3" maxlength="300"></textarea></label>
+      <p class="form-note">送出後我們會與您確認訂單及取貨時間。</p>
+      <button class="button button-dark" type="submit">送出訂單</button>
+      <p id="checkout-message" class="checkout-message" role="status"></p>
+    </form>
+  </dialog>
+
+  <footer>© 2026 青禾麵包坊・每日手作，分享溫暖</footer>
 </body>
 </html>
